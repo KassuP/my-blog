@@ -15,7 +15,7 @@
               "state": {
                 "file": "posts/Z.A.T.O..md",
                 "mode": "source",
-                "source": false
+                "source": true
               },
               "icon": "lucide-file",
               "title": "Z.A.T.O."
@@ -190,7 +190,8 @@
   },
   "active": "eef40a67324fadd3",
   "lastOpenFiles": [
-    "about.md",
-    "posts/Z.A.T.O..md"
+    "posts/hello-world.md",
+    "posts/Z.A.T.O..md",
+    "about.md"
   ]
 }

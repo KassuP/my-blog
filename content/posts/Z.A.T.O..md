@@ -1,3 +1,12 @@
+---
+title: "Z.A.T.O."
+date: 2026-12-09T22:00:00+08:00
+draft: false
+tags: ["Blog", "Introduction"]
+categories: ["Notes"]
+---
+
+
 EPISODE 1. IRA
 她放下粉笔，然后开始上课。
 12月19日。

@@ -1,16 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>SAKIKO's Blog</title><link>https://test.828317.xyz/</link><description>Recent content on SAKIKO's Blog</description><generator>Hugo</generator><language>zh-CN</language><lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://test.828317.xyz/index.xml" rel="self" type="application/rss+xml"/><item><title>About</title><link>https://test.828317.xyz/about/</link><pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate><guid>https://test.828317.xyz/about/</guid><description>&lt;h1 id="about-me"&gt;About Me&lt;/h1&gt;
-&lt;p&gt;Hello, I&amp;rsquo;m SAKIKO.&lt;/p&gt;
-&lt;p&gt;I&amp;rsquo;m interested in:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Physics&lt;/li&gt;
-&lt;li&gt;Astronomy&lt;/li&gt;
-&lt;li&gt;Gravitational Waves&lt;/li&gt;
-&lt;li&gt;Computational Astrophysics&lt;/li&gt;
-&lt;li&gt;Machine Learning&lt;/li&gt;
-&lt;/ul&gt;</description></item><item><title>Hello World</title><link>https://test.828317.xyz/posts/hello-world/</link><pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate><guid>https://test.828317.xyz/posts/hello-world/</guid><description>&lt;h1 id="hello-world"&gt;Hello World&lt;/h1&gt;
-&lt;p&gt;Welcome to my personal blog.&lt;/p&gt;
-&lt;p&gt;This is where I document my research,
-technical notes and thoughts.&lt;/p&gt;</description></item><item><title/><link>https://test.828317.xyz/posts/z.a.t.o./</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://test.828317.xyz/posts/z.a.t.o./</guid><description>&lt;p&gt;EPISODE 1. IRA
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>SAKIKO's Blog</title><link>https://test.828317.xyz/</link><description>Recent content on SAKIKO's Blog</description><generator>Hugo</generator><language>zh-CN</language><lastBuildDate>Wed, 09 Dec 2026 22:00:00 +0800</lastBuildDate><atom:link href="https://test.828317.xyz/index.xml" rel="self" type="application/rss+xml"/><item><title>Z.A.T.O.</title><link>https://test.828317.xyz/posts/z.a.t.o./</link><pubDate>Wed, 09 Dec 2026 22:00:00 +0800</pubDate><guid>https://test.828317.xyz/posts/z.a.t.o./</guid><description>&lt;p&gt;EPISODE 1. IRA
 她放下粉笔，然后开始上课。
 12月19日。&lt;/p&gt;
 &lt;p&gt;一只鸟飞过窗外。&lt;/p&gt;
@@ -78,4 +66,16 @@ technical notes and thoughts.&lt;/p&gt;</description></item><item><title/><link>
 &lt;p&gt;我注视着她的笑容。很可爱，我不确定在那笑容的背后是否还藏着别的东西。
 但玛丽吧是个非常好的人。这种好人，你很难看透。
 也许她觉得我很差劲，只是自己还没意识到。也许她是出于善心，彩强行压下了那种感觉。也许有一天，这感觉会变得太过沉重、太难以忍受，那时她就会对我爆发，把那些我举止怪异、或是站在她身边显得像个丑陋怪胎的时刻，统统发泄出来。
-那个日子正随着每一分钟的流逝而逼近。它在急速迫近，而她却浑然不觉。&lt;/p&gt;</description></item></channel></rss>
+那个日子正随着每一分钟的流逝而逼近。它在急速迫近，而她却浑然不觉。&lt;/p&gt;</description></item><item><title>About</title><link>https://test.828317.xyz/about/</link><pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate><guid>https://test.828317.xyz/about/</guid><description>&lt;h1 id="about-me"&gt;About Me&lt;/h1&gt;
+&lt;p&gt;Hello, I&amp;rsquo;m SAKIKO.&lt;/p&gt;
+&lt;p&gt;I&amp;rsquo;m interested in:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Physics&lt;/li&gt;
+&lt;li&gt;Astronomy&lt;/li&gt;
+&lt;li&gt;Gravitational Waves&lt;/li&gt;
+&lt;li&gt;Computational Astrophysics&lt;/li&gt;
+&lt;li&gt;Machine Learning&lt;/li&gt;
+&lt;/ul&gt;</description></item><item><title>Hello World</title><link>https://test.828317.xyz/posts/hello-world/</link><pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate><guid>https://test.828317.xyz/posts/hello-world/</guid><description>&lt;h1 id="hello-world"&gt;Hello World&lt;/h1&gt;
+&lt;p&gt;Welcome to my personal blog.&lt;/p&gt;
+&lt;p&gt;This is where I document my research,
+technical notes and thoughts.&lt;/p&gt;</description></item></channel></rss>
