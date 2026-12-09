@@ -1,0 +1,69 @@
+
+baseURL: "https://test.828317.xyz/"
+languageCode: "zh-CN"
+title: "SAKIKO's Blog"
+theme: ["PaperMod"]
+
+defaultContentLanguage: zh
+enableRobotsTXT: true
+
+buildDrafts: false
+buildFuture: false
+
+pagination:
+  pagerSize: 10
+
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
+
+params:
+  env: production
+  author: "SAKIKO"
+  description: "Personal academic blog about physics, astronomy and computation."
+  defaultTheme: auto
+
+  ShowReadingTime: true
+  ShowShareButtons: true
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: true
+  ShowCodeCopyButtons: true
+  ShowWordCount: true
+  ShowToc: true
+  TocOpen: false
+
+  profileMode:
+    enabled: true
+    title: "SAKIKO"
+    subtitle: "Physics · Astronomy · Computational Science"
+    imageUrl: ""
+    imageWidth: 120
+    imageHeight: 120
+
+    buttons:
+      - name: Archives
+        url: archives
+      - name: Search
+        url: search
+
+  socialIcons:
+    - name: github
+      url: "https://github.com/你的GitHub用户名"
+
+menu:
+  main:
+    - identifier: archives
+      name: Archives
+      url: /archives/
+      weight: 10
+    - identifier: search
+      name: Search
+      url: /search/
+      weight: 20
+    - identifier: about
+      name: About
+      url: /about/
+      weight: 30
+
