@@ -24,7 +24,6 @@ export default class RsyncRunnerPlugin extends Plugin {
     const script = path.resolve(scriptSetting);
     if (!fs.existsSync(script)) { new Notice('找不到同步脚本'); return; }
     this.running = true;
-    new Notice('开始执行同步脚本');
     let dir: string;
     try { dir = fs.mkdtempSync(path.join(os.tmpdir(), 'obsidian-rsync-')); }
     catch (err) { this.running = false; new Notice(`无法创建临时目录：${String(err)}`, 10000); return; }
@@ -35,6 +34,7 @@ export default class RsyncRunnerPlugin extends Plugin {
     let finished = false;
     let timedOut = false;
     let buffer = '';
+    let stderrBuffer = '';
     let agentError = '';
     let timeout: number | undefined;
     let killTimeout: number | undefined;
@@ -74,12 +74,17 @@ export default class RsyncRunnerPlugin extends Plugin {
       if (finished) return;
       try {
         child = spawn('/bin/bash', [script], { cwd: path.dirname(script), env, stdio: ['ignore', 'pipe', 'pipe'] });
-        child.stdout.on('data', consume); child.stderr.on('data', consume);
+          child.stdout.on('data', consume);
+          child.stderr.on('data', chunk => { stderrBuffer = (stderrBuffer + chunk.toString('utf8')).slice(-4000); });
         child.on('error', err => fail(`启动失败：${err.message}`));
         child.on('close', code => {
           if (finished) return;
           if (buffer.trim()) new Notice(buffer.trim(), 7000);
-          if (!timedOut) new Notice(code === 0 ? '同步完成' : `同步失败（退出码 ${code ?? '未知'}）`, 10000);
+            if (!timedOut && code !== 0) {
+              const details = stderrBuffer.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+              const lastError = details[details.length - 1];
+              new Notice(`同步失败（退出码 ${code ?? '未知'}）${lastError ? `：${lastError}` : ''}`, 10000);
+            }
           cleanup();
         });
       } catch (err) { fail(`启动失败：${String(err)}`); }

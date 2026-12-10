@@ -69,7 +69,6 @@ var RsyncRunnerPlugin = class extends import_obsidian.Plugin {
       return;
     }
     this.running = true;
-    new import_obsidian.Notice("\u5F00\u59CB\u6267\u884C\u540C\u6B65\u811A\u672C");
     let dir;
     try {
       dir = fs.mkdtempSync(path.join(os.tmpdir(), "obsidian-rsync-"));
@@ -85,6 +84,7 @@ var RsyncRunnerPlugin = class extends import_obsidian.Plugin {
     let finished = false;
     let timedOut = false;
     let buffer = "";
+    let stderrBuffer = "";
     let agentError = "";
     let timeout;
     let killTimeout;
@@ -140,15 +140,20 @@ var RsyncRunnerPlugin = class extends import_obsidian.Plugin {
       try {
         child = (0, import_child_process.spawn)("/bin/bash", [script], { cwd: path.dirname(script), env, stdio: ["ignore", "pipe", "pipe"] });
         child.stdout.on("data", consume);
-        child.stderr.on("data", consume);
+        child.stderr.on("data", (chunk) => {
+          stderrBuffer = (stderrBuffer + chunk.toString("utf8")).slice(-4e3);
+        });
         child.on("error", (err) => fail(`\u542F\u52A8\u5931\u8D25\uFF1A${err.message}`));
         child.on("close", (code) => {
           if (finished)
             return;
           if (buffer.trim())
             new import_obsidian.Notice(buffer.trim(), 7e3);
-          if (!timedOut)
-            new import_obsidian.Notice(code === 0 ? "\u540C\u6B65\u5B8C\u6210" : `\u540C\u6B65\u5931\u8D25\uFF08\u9000\u51FA\u7801 ${code ?? "\u672A\u77E5"}\uFF09`, 1e4);
+          if (!timedOut && code !== 0) {
+            const details = stderrBuffer.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+            const lastError = details[details.length - 1];
+            new import_obsidian.Notice(`\u540C\u6B65\u5931\u8D25\uFF08\u9000\u51FA\u7801 ${code ?? "\u672A\u77E5"}\uFF09${lastError ? `\uFF1A${lastError}` : ""}`, 1e4);
+          }
           cleanup();
         });
       } catch (err) {
