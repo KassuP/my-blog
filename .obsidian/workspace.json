@@ -25,12 +25,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "content/posts/the thirteen moon.md",
+                "file": "content/posts/TEST1212.md",
                 "mode": "source",
                 "source": true
               },
               "icon": "lucide-file",
-              "title": "the thirteen moon"
+              "title": "TEST1212"
             }
           }
         ],
@@ -112,7 +112,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "content/posts/the thirteen moon.md",
+                "file": "content/posts/TEST1212.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -131,7 +131,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "content/posts/the thirteen moon.md",
+                "file": "content/posts/TEST1212.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -174,7 +174,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "content/posts/the thirteen moon.md",
+                "file": "content/posts/TEST1212.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -207,9 +207,14 @@
   },
   "active": "96cf1c31f6364be5",
   "lastOpenFiles": [
-    "content/posts/hello-world.md",
+    "public/posts/the-thirteenth-moon/index.html",
+    "public/posts/the-thirteenth-moon",
+    "public/posts/test1212/index.html",
+    "public/posts/test1212",
     "content/posts/TEST.md",
-    "content/posts/the thirteen moon.md",
+    "content/posts/TEST1212.md",
+    "content/posts/the thirteenth moon.md",
+    "content/posts/hello-world.md",
     "public/posts/the-thirteen-moon/index.html",
     "public/posts/the-thirteen-moon",
     "content/about.md",
@@ -220,9 +225,6 @@
     "assets/css/extended/未命名.md",
     "layouts/partials/extend_head.html.ts",
     "assets/css/extended",
-    "public/css/custom.css.ts",
-    "public/css/extended/custom.css.ts",
-    "public/css/extended",
     "themes/PaperMod/README.md"
   ]
 }
