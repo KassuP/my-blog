@@ -12,3 +12,4 @@ Welcome to my personal blog.
 
 This is where I document my research,
 technical notes and thoughts.
+
