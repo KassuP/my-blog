@@ -1,6 +1,6 @@
 {
   "scriptPath": "/Users/saki/Documents/blog/my-blog/deploy.sh",
-  "timeoutSeconds": 50,
+  "timeoutSeconds": 400,
   "privateKeyPath": "/Users/saki/.ssh/id_ed25519",
   "keyPassphrase": ""
 }

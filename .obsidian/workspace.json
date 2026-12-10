@@ -11,17 +11,28 @@
             "id": "b32dda7fef59f2c9",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "vscode-editor",
               "state": {
-                "file": "content/posts/TEST.md",
-                "mode": "source",
-                "source": false
+                "file": "public/assets/css/stylesheet.b5fe519ca49e8fc67a37c24e16367e31746cd89603f520a6e612a2c56efc1d72.css"
               },
               "icon": "lucide-file",
-              "title": "TEST"
+              "title": "stylesheet.b5fe519ca49e8fc67a37c24e16367e31746cd89603f520a6e612a2c56efc1d72"
+            }
+          },
+          {
+            "id": "3969d9be251de40d",
+            "type": "leaf",
+            "state": {
+              "type": "vscode-editor",
+              "state": {
+                "file": "assets/css/extended/custom.css.ts"
+              },
+              "icon": "lucide-file",
+              "title": "custom.css"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -99,7 +110,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "content/posts/TEST.md",
+                "file": "assets/css/extended/custom.css.ts",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -118,7 +129,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "content/posts/TEST.md",
+                "file": "assets/css/extended/custom.css.ts",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -161,7 +172,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "content/posts/TEST.md",
+                "file": "assets/css/extended/custom.css.ts",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -186,13 +197,27 @@
       "templates:插入模板": false,
       "command-palette:打开命令面板": false,
       "bases:新建数据库": false,
-      "rsync-runner:执行同步脚本": false
+      "rsync-runner:执行同步脚本": false,
+      "rsync:执行同步脚本": false,
+      "css-editor:Open CSS editor quick switcher": false,
+      "vscode-editor:新建代码文件": false
     }
   },
-  "active": "b32dda7fef59f2c9",
+  "active": "3969d9be251de40d",
   "lastOpenFiles": [
-    "public/posts/test/index.html",
-    "public/posts/test",
+    "public/fonts/HanaMinA.ttf",
+    "public/fonts/CormorantGaramond-SemiBoldItalic.ttf",
+    "public/fonts/CormorantGaramond-SemiBold.ttf",
+    "public/fonts/CormorantGaramond-Regular.ttf",
+    "public/fonts/CormorantGaramond-MediumItalic.ttf",
+    "public/fonts/CormorantGaramond-Medium.ttf",
+    "public/fonts/CormorantGaramond-LightItalic.ttf",
+    "public/fonts/CormorantGaramond-Light.ttf",
+    "public/fonts/CormorantGaramond-Italic.ttf",
+    "public/fonts/CormorantGaramond-BoldItalic.ttf",
+    "public/fonts/CormorantGaramond-Bold.ttf",
+    "assets/css/extended/未命名.md",
+    "themes/PaperMod/README.md",
     "content/posts/hello-world.md",
     "content/posts/TEST.md",
     "content/search/index.md",
