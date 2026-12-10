@@ -1,0 +1,9 @@
+{
+  "id": "rsync-runner",
+  "name": "Rsync Runner",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Run a configured sync shell script from the ribbon and show its output.",
+  "author": "Local",
+  "isDesktopOnly": true
+}
