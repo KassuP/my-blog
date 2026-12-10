@@ -5,9 +5,11 @@
 ## 安装
 
 1. 在此目录运行 `npm install && npm run build`。
-2. 将 `manifest.json`、`main.js`、`styles.css`（如有）复制到库目录 `.obsidian/plugins/rsync-runner/`。
+2. 将 `manifest.json`、`main.js` 复制到库目录 `.obsidian/plugins/rsync/`。
 3. 在 Obsidian 设置中启用插件并设置脚本路径和超时。
 
 ## 密码
 
-插件设置里的密码保存在 Obsidian 插件数据文件中，不是加密存储。执行时它会以 `RSYNC_VPS_PASSWORD` 环境变量提供给脚本。rsync over SSH 推荐改用 SSH 密钥；rsync 原生命令一般不能从环境变量接收远端密码。避免把密码打印到脚本输出或日志。
+插件使用设置中的 SSH 私钥启动临时 `ssh-agent`，同步脚本可通过该 agent 使用私钥。若私钥已加密，可填写口令；口令保存在 Obsidian 插件数据文件中，不是加密存储。不要把口令写入脚本或输出日志。
+
+脚本由 Bash 执行。macOS 图形界面启动 Obsidian 时，插件会将常见 Homebrew 路径加入脚本的 `PATH`。

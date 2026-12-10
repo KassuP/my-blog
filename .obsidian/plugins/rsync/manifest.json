@@ -1,5 +1,5 @@
 {
-  "id": "rsync-runner",
+  "id": "rsync",
   "name": "Rsync Runner",
   "version": "1.0.0",
   "minAppVersion": "1.5.0",

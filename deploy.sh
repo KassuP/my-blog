@@ -20,7 +20,11 @@ echo "===== Deployment Completed ====="
 
 # Git 提交，附带更新时间
 git add .
-git commit -m "Update blog - $TIME"
+if git diff --cached --quiet; then
+    echo "No Git changes to commit"
+else
+    git commit -m "Update blog - $(date '+%Y-%m-%d %H:%M:%S')"
+fi
 git push
 
 echo "===== Git Push Completed ====="

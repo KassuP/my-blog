@@ -37,7 +37,6 @@ var import_child_process = require("child_process");
 var path = __toESM(require("path"));
 var os = __toESM(require("os"));
 var fs = __toESM(require("fs"));
-var net = __toESM(require("net"));
 var DEFAULTS = { scriptPath: "", timeoutSeconds: 300, privateKeyPath: "", keyPassphrase: "" };
 var RsyncRunnerPlugin = class extends import_obsidian.Plugin {
   constructor() {
@@ -59,33 +58,73 @@ var RsyncRunnerPlugin = class extends import_obsidian.Plugin {
       new import_obsidian.Notice("\u540C\u6B65\u4EFB\u52A1\u5DF2\u5728\u8FD0\u884C");
       return;
     }
-    const script = this.settings.scriptPath.trim();
-    if (!script) {
+    const scriptSetting = this.settings.scriptPath.trim();
+    if (!scriptSetting) {
       new import_obsidian.Notice("\u8BF7\u5148\u5728\u63D2\u4EF6\u8BBE\u7F6E\u4E2D\u6307\u5B9A\u811A\u672C\u8DEF\u5F84");
+      return;
+    }
+    const script = path.resolve(scriptSetting);
+    if (!fs.existsSync(script)) {
+      new import_obsidian.Notice("\u627E\u4E0D\u5230\u540C\u6B65\u811A\u672C");
       return;
     }
     this.running = true;
     new import_obsidian.Notice("\u5F00\u59CB\u6267\u884C\u540C\u6B65\u811A\u672C");
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "obsidian-rsync-"));
+    let dir;
+    try {
+      dir = fs.mkdtempSync(path.join(os.tmpdir(), "obsidian-rsync-"));
+    } catch (err) {
+      this.running = false;
+      new import_obsidian.Notice(`\u65E0\u6CD5\u521B\u5EFA\u4E34\u65F6\u76EE\u5F55\uFF1A${String(err)}`, 1e4);
+      return;
+    }
     const socketPath = path.join(dir, "agent.sock");
     let agent;
     let child;
+    let addProcess;
     let finished = false;
     let timedOut = false;
     let buffer = "";
-    let agentServer;
+    let agentError = "";
+    let timeout;
+    let killTimeout;
+    let socketCheckTimeout;
+    const key = this.settings.privateKeyPath.trim();
+    const keyPassphrase = this.settings.keyPassphrase;
+    const pathEntries = ["/opt/homebrew/bin", "/usr/local/bin", process.env.PATH ?? ""];
+    const env = {
+      ...process.env,
+      PATH: pathEntries.filter(Boolean).join(path.delimiter),
+      SSH_AUTH_SOCK: socketPath
+    };
     const cleanup = () => {
       if (finished)
         return;
       finished = true;
+      if (timeout !== void 0)
+        window.clearTimeout(timeout);
+      if (killTimeout !== void 0)
+        window.clearTimeout(killTimeout);
+      if (socketCheckTimeout !== void 0)
+        window.clearTimeout(socketCheckTimeout);
+      if (child?.exitCode === null)
+        child.kill("SIGTERM");
+      if (addProcess?.exitCode === null)
+        addProcess.kill("SIGTERM");
       if (agent && agent.exitCode === null)
         agent.kill("SIGTERM");
-      agentServer?.close();
       try {
         fs.rmSync(dir, { recursive: true, force: true });
-      } catch {
+      } catch (err) {
+        new import_obsidian.Notice(`\u6E05\u7406\u4E34\u65F6\u6587\u4EF6\u5931\u8D25\uFF1A${String(err)}`, 1e4);
       }
       this.running = false;
+    };
+    const fail = (message) => {
+      if (finished)
+        return;
+      new import_obsidian.Notice(message, 1e4);
+      cleanup();
     };
     const consume = (chunk) => {
       buffer += chunk.toString("utf8");
@@ -99,15 +138,13 @@ var RsyncRunnerPlugin = class extends import_obsidian.Plugin {
       if (finished)
         return;
       try {
-        const env = { ...process.env, SSH_AUTH_SOCK: socketPath };
-        child = (0, import_child_process.spawn)("/bin/sh", [script], { cwd: path.dirname(script), env, stdio: ["ignore", "pipe", "pipe"] });
+        child = (0, import_child_process.spawn)("/bin/bash", [script], { cwd: path.dirname(script), env, stdio: ["ignore", "pipe", "pipe"] });
         child.stdout.on("data", consume);
         child.stderr.on("data", consume);
-        child.on("error", (err) => {
-          new import_obsidian.Notice(`\u542F\u52A8\u5931\u8D25\uFF1A${err.message}`, 1e4);
-          cleanup();
-        });
+        child.on("error", (err) => fail(`\u542F\u52A8\u5931\u8D25\uFF1A${err.message}`));
         child.on("close", (code) => {
+          if (finished)
+            return;
           if (buffer.trim())
             new import_obsidian.Notice(buffer.trim(), 7e3);
           if (!timedOut)
@@ -115,101 +152,91 @@ var RsyncRunnerPlugin = class extends import_obsidian.Plugin {
           cleanup();
         });
       } catch (err) {
-        new import_obsidian.Notice(`\u542F\u52A8\u5931\u8D25\uFF1A${String(err)}`, 1e4);
-        cleanup();
+        fail(`\u542F\u52A8\u5931\u8D25\uFF1A${String(err)}`);
       }
     };
-    const timeout = window.setTimeout(() => {
+    const timeoutSeconds = Number.isFinite(this.settings.timeoutSeconds) && this.settings.timeoutSeconds > 0 ? Math.max(1, Math.floor(this.settings.timeoutSeconds)) : DEFAULTS.timeoutSeconds;
+    timeout = window.setTimeout(() => {
       timedOut = true;
       child?.kill("SIGTERM");
-      window.setTimeout(() => {
+      addProcess?.kill("SIGTERM");
+      new import_obsidian.Notice(`\u540C\u6B65\u8D85\u65F6\u5931\u8D25\uFF08${timeoutSeconds}s\uFF09`, 1e4);
+      if (!child && !addProcess) {
+        cleanup();
+        return;
+      }
+      killTimeout = window.setTimeout(() => {
         if (child?.exitCode === null)
           child.kill("SIGKILL");
+        if (addProcess?.exitCode === null)
+          addProcess.kill("SIGKILL");
         cleanup();
       }, 3e3);
-      new import_obsidian.Notice(`\u540C\u6B65\u8D85\u65F6\u5931\u8D25\uFF08${this.settings.timeoutSeconds}s\uFF09`, 1e4);
-    }, Math.max(1, this.settings.timeoutSeconds) * 1e3);
+    }, timeoutSeconds * 1e3);
     try {
-      const key = this.settings.privateKeyPath.trim();
       if (!key)
         throw new Error("\u8BF7\u5148\u5728\u8BBE\u7F6E\u4E2D\u6307\u5B9A SSH \u79C1\u94A5\u6587\u4EF6\u8DEF\u5F84");
       if (!fs.existsSync(key))
         throw new Error("\u627E\u4E0D\u5230 SSH \u79C1\u94A5\u6587\u4EF6");
-      const env = { ...process.env, SSH_AUTH_SOCK: socketPath };
-      agent = (0, import_child_process.spawn)("ssh-agent", ["-a", socketPath, "-D"], { env, stdio: ["ignore", "pipe", "pipe"] });
-      agent.on("error", (err) => {
-        clearTimeout(timeout);
-        new import_obsidian.Notice(`\u65E0\u6CD5\u542F\u52A8 ssh-agent\uFF1A${err.message}`, 1e4);
-        cleanup();
-      });
-      agentServer = net.createServer((socket) => {
-        let sent = false;
-        const done = (passphrase) => {
-          if (sent || socket.destroyed)
-            return;
-          sent = true;
-          const add = (0, import_child_process.spawn)("ssh-add", ["-t", "1h", key], { env, stdio: ["pipe", "pipe", "pipe"] });
-          let errout = "";
-          add.stderr.on("data", (d) => errout += d.toString());
-          add.on("close", (code) => {
-            socket.end("HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nOK");
-            if (code !== 0 && errout.trim())
-              new import_obsidian.Notice(`SSH \u79C1\u94A5\u52A0\u8F7D\u5931\u8D25\uFF1A${errout.trim()}`, 1e4);
-            else
-              launchScript();
-          });
-          add.stdin.end(passphrase ? `${passphrase}
-` : "");
+      const askpassPath = path.join(dir, "askpass.sh");
+      const addKey = () => {
+        if (finished)
+          return;
+        const addEnv = {
+          ...env,
+          SSH_ASKPASS: keyPassphrase ? askpassPath : "/usr/bin/false",
+          SSH_ASKPASS_REQUIRE: "force",
+          DISPLAY: process.env.DISPLAY || ":0"
         };
-        if (this.settings.keyPassphrase)
-          done(this.settings.keyPassphrase);
-        else {
-          let request = "";
-          socket.on("data", (d) => {
-            request += d.toString();
-            if (/SSH_ASKPASS_PROMPT=.+/.test(request))
-              done("");
-            else if (request.includes("\r\n\r\n") && !request.includes("SSH_ASKPASS_PROMPT"))
-              done("");
-          });
+        if (keyPassphrase) {
+          fs.writeFileSync(askpassPath, '#!/bin/sh\nprintf "%s\\n" "$OBSIDIAN_SSH_KEY_PASSPHRASE"\n', { mode: 448 });
+          addEnv.OBSIDIAN_SSH_KEY_PASSPHRASE = keyPassphrase;
+        }
+        addProcess = (0, import_child_process.spawn)("ssh-add", ["-t", "1h", key], { env: addEnv, stdio: ["ignore", "ignore", "pipe"] });
+        let errout = "";
+        addProcess.stderr?.on("data", (data) => {
+          errout += data.toString();
+        });
+        addProcess.on("error", (err) => fail(`\u65E0\u6CD5\u542F\u52A8 ssh-add\uFF1A${err.message}`));
+        addProcess.on("close", (code) => {
+          if (finished)
+            return;
+          if (code === 0) {
+            launchScript();
+            return;
+          }
+          const reason = errout.trim() || "\u8BF7\u68C0\u67E5\u79C1\u94A5\u6587\u4EF6\u53CA\u53E3\u4EE4";
+          fail(`\u52A0\u8F7D SSH \u79C1\u94A5\u5931\u8D25\uFF1A${reason}`);
+        });
+      };
+      agent = (0, import_child_process.spawn)("ssh-agent", ["-a", socketPath, "-D"], { env, stdio: ["ignore", "ignore", "pipe"] });
+      agent.stderr?.on("data", (data) => {
+        agentError += data.toString();
+      });
+      agent.on("error", (err) => fail(`\u65E0\u6CD5\u542F\u52A8 ssh-agent\uFF1A${err.message}`));
+      agent.on("close", (code) => {
+        if (!finished && !child && !addProcess) {
+          fail(`ssh-agent \u610F\u5916\u9000\u51FA\uFF08\u9000\u51FA\u7801 ${code ?? "\u672A\u77E5"}\uFF09${agentError.trim() ? `\uFF1A${agentError.trim()}` : ""}`);
         }
       });
-      agentServer.listen(socketPath, () => {
-        const addEnv = { ...env, SSH_ASKPASS: "/usr/bin/false", SSH_ASKPASS_REQUIRE: "never" };
-        const add = (0, import_child_process.spawn)("ssh-add", ["-t", "1h", key], { env: addEnv, stdio: ["pipe", "pipe", "pipe"] });
-        let errout = "";
-        add.stderr.on("data", (d) => errout += d.toString());
-        add.on("close", (code) => {
-          if (code === 0)
-            launchScript();
-          else {
-            if (!this.settings.keyPassphrase) {
-              clearTimeout(timeout);
-              new import_obsidian.Notice(`\u52A0\u8F7D\u79C1\u94A5\u5931\u8D25\uFF1A${errout.trim() || "\u82E5\u79C1\u94A5\u6709\u53E3\u4EE4\uFF0C\u8BF7\u586B\u5199\u5BC6\u94A5\u53E3\u4EE4"}`, 1e4);
-              cleanup();
-              return;
-            }
-            const retry = (0, import_child_process.spawn)("ssh-add", ["-t", "1h", key], { env, stdio: ["pipe", "ignore", "pipe"] });
-            retry.stdin.end(`${this.settings.keyPassphrase}
-`);
-            retry.on("close", (rc) => {
-              if (rc === 0)
-                launchScript();
-              else {
-                clearTimeout(timeout);
-                new import_obsidian.Notice("SSH \u79C1\u94A5\u6216\u53E3\u4EE4\u65E0\u6548", 1e4);
-                cleanup();
-              }
-            });
-          }
-        });
-      });
+      const startedAt = Date.now();
+      const waitForSocket = () => {
+        if (finished)
+          return;
+        if (fs.existsSync(socketPath)) {
+          addKey();
+          return;
+        }
+        if (Date.now() - startedAt >= 5e3) {
+          fail(`ssh-agent \u672A\u80FD\u521B\u5EFA socket${agentError.trim() ? `\uFF1A${agentError.trim()}` : ""}`);
+          return;
+        }
+        socketCheckTimeout = window.setTimeout(waitForSocket, 50);
+      };
+      waitForSocket();
     } catch (err) {
-      clearTimeout(timeout);
-      new import_obsidian.Notice(String(err), 1e4);
-      cleanup();
+      fail(String(err));
     }
-    const originalClose = child?.listenerCount("close");
   }
 };
 var RunnerSettingTab = class extends import_obsidian.PluginSettingTab {
@@ -221,7 +248,7 @@ var RunnerSettingTab = class extends import_obsidian.PluginSettingTab {
     const { containerEl } = this;
     containerEl.empty();
     containerEl.createEl("h2", { text: "Rsync Runner \u8BBE\u7F6E" });
-    new import_obsidian.Setting(containerEl).setName("Shell \u811A\u672C\u8DEF\u5F84").setDesc("\u4F8B\u5982 /Users/me/bin/sync.sh\u3002\u811A\u672C\u7531 /bin/sh \u6267\u884C\u3002").addText((t) => t.setPlaceholder("/path/to/sync.sh").setValue(this.plugin.settings.scriptPath).onChange(async (v) => {
+    new import_obsidian.Setting(containerEl).setName("Shell \u811A\u672C\u8DEF\u5F84").setDesc("\u4F8B\u5982 /Users/me/bin/sync.sh\u3002\u811A\u672C\u7531 Bash \u6267\u884C\u3002").addText((t) => t.setPlaceholder("/path/to/sync.sh").setValue(this.plugin.settings.scriptPath).onChange(async (v) => {
       this.plugin.settings.scriptPath = v.trim();
       await this.plugin.saveSettings();
     }));
