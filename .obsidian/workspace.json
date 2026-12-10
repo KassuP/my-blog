@@ -27,7 +27,7 @@
               "state": {
                 "file": "content/posts/the thirteen moon.md",
                 "mode": "source",
-                "source": false
+                "source": true
               },
               "icon": "lucide-file",
               "title": "the thirteen moon"
@@ -207,11 +207,11 @@
   },
   "active": "96cf1c31f6364be5",
   "lastOpenFiles": [
-    "public/posts/the-thirteen-moon/index.html",
-    "public/posts/the-thirteen-moon",
+    "content/posts/hello-world.md",
     "content/posts/TEST.md",
     "content/posts/the thirteen moon.md",
-    "content/posts/hello-world.md",
+    "public/posts/the-thirteen-moon/index.html",
+    "public/posts/the-thirteen-moon",
     "content/about.md",
     "content/search/index.md",
     "assets/css/extended/custom.css",
@@ -223,7 +223,6 @@
     "public/css/custom.css.ts",
     "public/css/extended/custom.css.ts",
     "public/css/extended",
-    "public/css",
     "themes/PaperMod/README.md"
   ]
 }

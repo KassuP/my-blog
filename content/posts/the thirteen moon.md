@@ -1,3 +1,11 @@
+---
+title: "the thirteen moon"
+date: 2026-12-10
+draft: false
+tags: ["Blog", "Introduction"]
+categories: ["Notes"]
+---
+
 蝉鸣。第三十个太阳。
 
 我在创造一具没有死亡的尸体。
